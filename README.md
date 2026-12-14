@@ -1,0 +1,41 @@
+# Clube de Jogos: damas em C++
+
+Repositório do livro **Fundamentos da Programação em C++**, da série Clube de Jogos do Córrego Rico, de Josimar Viana Silva. O livro e as aulas estão em <https://aulas.appdahora.com.br>.
+
+Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cada capítulo, e constrói o motor de damas no terminal.
+
+## O que tem aqui
+
+| Pasta | O que é |
+|---|---|
+| `contracts/` | o contrato: `motor.h` (o jogo) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
+| `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, e os programas dos caps. 3 a 14 |
+| `tests/` | os testes de cada capítulo, em `tests/capNN/` |
+| `examples/` | posições e problemas para carregar |
+| `gui/`, `ai/` | a interface e a IA do autor, que chegam depois do último capítulo |
+
+## Como conferir um capítulo
+
+Você precisa do `g++` com C++20 e do `bash` (no Windows, use o Git Bash ou o WSL).
+
+```bash
+# caps. 3 a 14: compile o seu programa e confira
+g++ -std=c++20 -Wall student-engine/programas/cap05-ler-lance.cpp -o ler-lance
+bash tests/confere.sh 05 ./ler-lance
+
+# caps. 15 a 32: o teste já chama o seu motor
+bash tests/confere.sh 15
+
+# vários de uma vez (os listados em capitulos-feitos.txt)
+bash tests/confere-tudo.sh
+```
+
+Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel, e o cap. 9 tem os casos no próprio capítulo.
+
+## A CI
+
+A cada push, o GitHub compila tudo e roda os testes de todos os capítulos. Ela só fica vermelha se algo não compilar ou travar, ou se falhar um capítulo que você marcou em `capitulos-feitos.txt`.
+
+## Licença
+
+O código é MIT (veja `LICENSE`). Textos e imagens são CC BY 4.0, salvo o que estiver em `CREDITOS.md`.

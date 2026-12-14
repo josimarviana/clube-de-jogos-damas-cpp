@@ -1,0 +1,11 @@
+name: testes
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Todos os capítulos compilam e rodam (as falhas do que ainda não foi escrito são esperadas)
+        run: RELATORIO=1 bash tests/confere-tudo.sh todos
+      - name: Os capítulos marcados em capitulos-feitos.txt passam
+        run: bash tests/confere-tudo.sh

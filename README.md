@@ -1,6 +1,6 @@
 # Clube de Jogos: damas em C++
 
-Repositório do livro **Fundamentos da Programação em C++**, da série Clube de Jogos do Córrego Rico, de Josimar Viana Silva. O livro e as aulas estão em <https://aulas.appdahora.com.br>.
+Repositório do livro **Fundamentos da Programação em C++**, da série Clube de Jogos do Córrego Rico, de Josimar Viana Silva. O livro e as aulas estão em <https://cursos.corregorico.com.br>.
 
 Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cada capítulo, e constrói o motor de damas no terminal.
 

@@ -16,10 +16,10 @@ for ent in "$DIR"/*.entrada; do
   [ -e "$ent" ] || continue
   [ -n "$PROG" ] || { echo "uso: $0 NN ./programa"; exit 2; }
   base="${ent%.entrada}"; nome="$(basename "$base")"
-  obtido="$(timeout 5 "$PROG" < "$ent" 2>&1)"
+  obtido="$(timeout 5 "$PROG" < "$ent" 2>&1 | head -c 100000)"   # um laço que não para é cortado em 100 kB
   if [ -e "$base.saida" ]; then
     if [ "$obtido" == "$(cat "$base.saida")" ]; then acertos=$((acertos+1)); echo "ok     $nome"
-    else falhas=$((falhas+1)); echo "FALHOU $nome"; diff <(cat "$base.saida") <(echo "$obtido") | sed 's/^/       /'; fi
+    else falhas=$((falhas+1)); echo "FALHOU $nome"; diff <(cat "$base.saida") <(echo "$obtido") | head -20 | sed 's/^/       /'; fi
   else
     faltou=0
     while IFS= read -r linha; do

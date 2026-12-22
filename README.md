@@ -30,7 +30,7 @@ bash tests/confere.sh 15
 bash tests/confere-tudo.sh
 ```
 
-Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel, e o cap. 9 tem os casos no próprio capítulo.
+Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI
 

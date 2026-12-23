@@ -1,0 +1,9 @@
+mover 24 20
+mover 28 24
+mover 32 28
+mover 9 13
+mover 5 9
+mover 1 5
+mover 28 32
+mover 5 1
+mostrar

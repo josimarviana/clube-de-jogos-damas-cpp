@@ -1,0 +1,6 @@
+mover 22 18
+mover 11 15
+mover 18 11
+peca 5 2
+peca 2 5
+mostrar

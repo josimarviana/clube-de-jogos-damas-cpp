@@ -9,9 +9,9 @@ Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cad
 | Pasta | O que é |
 |---|---|
 | `contracts/` | o contrato: `motor.h` (o jogo) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
-| `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, e os programas dos caps. 3 a 14 |
+| `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, os programas dos caps. 3 a 14 e o `cap17-damas.cpp`, que joga uma partida com o seu motor |
 | `tests/` | os testes de cada capítulo, em `tests/capNN/` |
-| `examples/` | posições e problemas para carregar |
+| `examples/` | posições para carregar e partidas gravadas para repetir |
 | `gui/`, `ai/` | a interface e a IA do autor, que chegam depois do último capítulo |
 
 ## Como conferir um capítulo
@@ -30,7 +30,15 @@ bash tests/confere.sh 15
 bash tests/confere-tudo.sh
 ```
 
-A partir do cap. 15, você escreve no `student-engine/motor.cpp`. No alto dele estão as funções do cap. 15; mais abaixo, as do contrato. As marcadas com `pronta` já chamam as suas.
+A partir do cap. 15, você escreve no `student-engine/motor.cpp`. No alto dele estão as funções dos caps. 15 a 17; mais abaixo, as do contrato. As marcadas com `pronta` já chamam as suas.
+
+Depois do cap. 17, jogue com o seu motor:
+
+```bash
+g++ -std=c++20 -Wall -I contracts student-engine/programas/cap17-damas.cpp student-engine/motor.cpp -o damas
+./damas                                      # duas pessoas: 22-18, ver, desistir, fim
+./damas < examples/partidas/mesa-1.txt       # uma partida gravada
+```
 
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 

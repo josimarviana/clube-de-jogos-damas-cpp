@@ -101,6 +101,30 @@ bool fazer_jogada(vector<string>& t, char& vez, int origem, int destino) {
     return false;
 }
 
+// ---------- As suas funções do cap. 17 ----------
+// Situacao está em contracts/motor.h: EM_ANDAMENTO, VITORIA_BRANCAS, VITORIA_PRETAS ou EMPATE.
+
+// Quem tem a vez consegue jogar? Experimenta todos os pares de casas.
+bool tem_lance(const vector<string>& t, char vez) {
+    // cap. 17: escreva aqui
+    (void)t; (void)vez;
+    return true;
+}
+
+// O resultado quando esse lado perde.
+Situacao derrota_de(char lado) {
+    // cap. 17: escreva aqui
+    (void)lado;
+    return EM_ANDAMENTO;
+}
+
+// Quem tem a vez e não tem lance perde: sem peças ou com todas presas.
+Situacao situacao_da_partida(const vector<string>& t, char vez) {
+    // cap. 17: escreva aqui
+    (void)t; (void)vez;
+    return EM_ANDAMENTO;
+}
+
 // ---------- O contrato ----------
 // As funções marcadas com "pronta" só ligam o contrato às suas. O & é do cap. 16.
 // A struct Partida é do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
@@ -174,9 +198,8 @@ bool desfazer(Partida& p) {
 
 // ---------- Resultado ----------
 Situacao situacao(const Partida& p) {
-    // cap. 17: escreva aqui
-    (void)p;
-    return EM_ANDAMENTO;
+    // pronta: usa a sua situacao_da_partida. Cap. 22: o empate combinado.
+    return situacao_da_partida(p.tabuleiro, p.vez);
 }
 
 bool combinar_empate(Partida& p) {

@@ -64,9 +64,46 @@ bool jogada_valida(vector<string> t, char vez, int origem, int destino) {
     return false;
 }
 
+// ---------- As suas funções do cap. 16 ----------
+// O & no parâmetro diz que a função mexe no original. Com const &, ela só olha, e não copia.
+
+// A captura de uma peça só, de origem para destino, vale para quem tem a vez?
+// Aceita qualquer número de casa. Não muda nada.
+bool captura_valida(const vector<string>& t, char vez, int origem, int destino) {
+    // cap. 16: escreva aqui
+    (void)t; (void)vez; (void)origem; (void)destino;
+    return false;
+}
+
+// Leva a peça de origem para destino, e a origem fica vazia. Só para casas que existem.
+void mover(vector<string>& t, int origem, int destino) {
+    // cap. 16: escreva aqui
+    (void)t; (void)origem; (void)destino;
+}
+
+// O peão que está na última linha do seu caminho vira dama. Nos outros casos, nada muda.
+void promover(vector<string>& t, int casa) {
+    // cap. 16: escreva aqui
+    (void)t; (void)casa;
+}
+
+// Troca BRANCAS por PRETAS, e PRETAS por BRANCAS.
+void passar_a_vez(char& vez) {
+    // cap. 16: escreva aqui
+    (void)vez;
+}
+
+// Joga um lance simples ou a captura de uma peça: move, tira a peça tomada, promove e passa a vez.
+// Se o lance não vale, devolve false e nada muda.
+bool fazer_jogada(vector<string>& t, char& vez, int origem, int destino) {
+    // cap. 16: escreva aqui
+    (void)t; (void)vez; (void)origem; (void)destino;
+    return false;
+}
+
 // ---------- O contrato ----------
-// As funções marcadas com "pronta" só ligam o contrato às suas. O & é assunto do cap. 16,
-// e a struct Partida, do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
+// As funções marcadas com "pronta" só ligam o contrato às suas. O & é do cap. 16.
+// A struct Partida é do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
 
 // ---------- Estado ----------
 Partida nova_partida() {
@@ -112,14 +149,20 @@ std::vector<Lance> lances_legais(const Partida& p) {
 }
 
 bool eh_legal(const Partida& p, const Lance& lance) {
-    // pronta: usa a sua jogada_valida. Cap. 20: passe a comparar com lances_legais.
-    return jogada_valida(p.tabuleiro, p.vez, lance.origem, lance.destino);
+    // pronta: usa as suas jogada_valida e captura_valida. Cap. 20: passe a comparar com lances_legais.
+    if (!lance.paradas.empty()) {
+        return false;                                  // captura em cadeia: cap. 24
+    }
+    return jogada_valida(p.tabuleiro, p.vez, lance.origem, lance.destino)
+        || captura_valida(p.tabuleiro, p.vez, lance.origem, lance.destino);
 }
 
 bool jogar(Partida& p, const Lance& lance) {
-    // cap. 16: escreva aqui
-    (void)p; (void)lance;
-    return false;
+    // pronta: usa a sua fazer_jogada
+    if (!lance.paradas.empty()) {
+        return false;                                  // captura em cadeia: cap. 24
+    }
+    return fazer_jogada(p.tabuleiro, p.vez, lance.origem, lance.destino);
 }
 
 // ---------- Cópia e histórico ----------

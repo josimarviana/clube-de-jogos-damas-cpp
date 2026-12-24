@@ -30,6 +30,8 @@ bash tests/confere.sh 15
 bash tests/confere-tudo.sh
 ```
 
+A partir do cap. 15, você escreve no `student-engine/motor.cpp`. No alto dele estão as funções do cap. 15; mais abaixo, as do contrato. As marcadas com `pronta` já chamam as suas.
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

@@ -2,33 +2,104 @@
 // O contrato (o que cada função promete) está em contracts/motor.h. Não mude o contrato.
 // Para conferir: bash tests/confere.sh NN   (ou bash tests/confere-tudo.sh)
 #include "motor.h"
+using namespace std;
 
-// ---------- Estado ----------
-Partida nova_partida() {
-    // cap. 15: escreva aqui (a posição inicial). No cap. 19 ela passa a usar a struct Partida.
-    return Partida();
+const int CASAS_POR_LINHA = 4;
+
+// ---------- As suas funções do cap. 15 ----------
+// Só usam o que você já conhece: int, char, string e vector, sempre por valor.
+// As funções do contrato, mais abaixo, chamam estas.
+
+// Existe uma casa com esse número?
+bool casa_existe(int casa) {
+    // cap. 15: escreva aqui
+    (void)casa;
+    return false;
 }
 
-char peca_em(const Partida& p, int linha, int coluna) {
+// Linha (0 a 7) de uma casa que existe.
+int linha_da_casa(int casa) {
+    // cap. 15: escreva aqui (a conta é a do cap. 6)
+    (void)casa;
+    return 0;
+}
+
+// Coluna (0 a 7) de uma casa que existe.
+int coluna_da_casa(int casa) {
     // cap. 15: escreva aqui
-    (void)p; (void)linha; (void)coluna;
+    (void)casa;
+    return 0;
+}
+
+// O tabuleiro do começo da partida: 8 textos de 8 caracteres, linha 0 do lado das pretas.
+vector<string> tabuleiro_inicial() {
+    // cap. 15: escreva aqui
+    return {};
+}
+
+// O caractere da casa, ou FORA se a linha ou a coluna não existe.
+char conteudo(vector<string> t, int linha, int coluna) {
+    // cap. 15: escreva aqui (a conferência é a do cap. 13)
+    (void)t; (void)linha; (void)coluna;
     return FORA;
 }
 
-char vez(const Partida& p) {
+// BRANCAS para b e B, PRETAS para p e P, VAZIA para uma casa vazia.
+char cor_da_peca(char peca) {
     // cap. 15: escreva aqui
+    return peca;
+}
+
+// As casas de um lance como 22-18 ou 27x18x9; vetor vazio se o texto não é um lance.
+vector<int> ler_jogada(string texto) {
+    // cap. 15: escreva aqui (a leitura é a do cap. 14)
+    (void)texto;
+    return {};
+}
+
+// O lance simples de origem para destino vale para quem tem a vez? Aceita qualquer número de casa.
+bool jogada_valida(vector<string> t, char vez, int origem, int destino) {
+    // cap. 15: escreva aqui
+    (void)t; (void)vez; (void)origem; (void)destino;
+    return false;
+}
+
+// ---------- O contrato ----------
+// As funções marcadas com "pronta" só ligam o contrato às suas. O & é assunto do cap. 16,
+// e a struct Partida, do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
+
+// ---------- Estado ----------
+Partida nova_partida() {
+    // pronta: usa a sua tabuleiro_inicial
+    Partida p;
+    p.tabuleiro = tabuleiro_inicial();
+    p.vez = BRANCAS;
+    return p;
+}
+
+char peca_em(const Partida& p, int linha, int coluna) {
+    // pronta: usa a sua conteudo
+    return conteudo(p.tabuleiro, linha, coluna);
+}
+
+char vez(const Partida& p) {
+    // pronta
     return p.vez;
 }
 
 // ---------- Casas e coordenadas ----------
 bool casa_para_linha_coluna(int casa, int& linha, int& coluna) {
-    // cap. 14: escreva aqui (você já fez a conta no cap. 6)
-    (void)casa; linha = 0; coluna = 0;
-    return false;
+    // pronta: usa as suas casa_existe, linha_da_casa e coluna_da_casa
+    if (!casa_existe(casa)) {
+        return false;
+    }
+    linha = linha_da_casa(casa);
+    coluna = coluna_da_casa(casa);
+    return true;
 }
 
 int linha_coluna_para_casa(int linha, int coluna) {
-    // cap. 14: escreva aqui
+    // cap. 15: escreva aqui (0 se a casa é clara ou está fora)
     (void)linha; (void)coluna;
     return 0;
 }
@@ -41,9 +112,8 @@ std::vector<Lance> lances_legais(const Partida& p) {
 }
 
 bool eh_legal(const Partida& p, const Lance& lance) {
-    // cap. 15: escreva aqui (lance simples). Cap. 20: passe a comparar com lances_legais.
-    (void)p; (void)lance;
-    return false;
+    // pronta: usa a sua jogada_valida. Cap. 20: passe a comparar com lances_legais.
+    return jogada_valida(p.tabuleiro, p.vez, lance.origem, lance.destino);
 }
 
 bool jogar(Partida& p, const Lance& lance) {
@@ -74,15 +144,24 @@ bool combinar_empate(Partida& p) {
 
 // ---------- Adaptador (notação das damas) ----------
 std::string para_texto(const Lance& lance) {
-    // cap. 14: escreva aqui
+    // cap. 20: escreva aqui (os testes do cap. 20 em diante usam)
     (void)lance;
     return "";
 }
 
 bool de_texto(const std::string& texto, Lance& lance) {
-    // cap. 15: escreva aqui. Cap. 23: recuse todas as formas erradas.
-    (void)texto; lance = Lance();
-    return false;
+    // pronta: usa a sua ler_jogada. Cap. 23: recuse todas as formas erradas.
+    lance = Lance();
+    vector<int> casas = ler_jogada(texto);
+    if (casas.empty()) {
+        return false;
+    }
+    lance.origem = casas[0];
+    lance.destino = casas.back();
+    for (int i = 1; i < (int)casas.size() - 1; i++) {
+        lance.paradas.push_back(casas[i]);
+    }
+    return true;
 }
 
 // ---------- Arquivos ----------

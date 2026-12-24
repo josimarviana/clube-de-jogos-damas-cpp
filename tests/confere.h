@@ -12,10 +12,10 @@ inline int& falhas_conferidas() { static int n = 0; return n; }
 inline void confere(bool condicao, const std::string& mensagem) {
     if (condicao) {
         acertos_conferidos()++;
-        std::cout << "ok     " << mensagem << "\n";
+        std::cout << "ok     " << mensagem << "\n" << std::flush;
     } else {
         falhas_conferidas()++;
-        std::cout << "FALHOU " << mensagem << "\n";
+        std::cout << "FALHOU " << mensagem << "\n" << std::flush;
     }
 }
 

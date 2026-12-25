@@ -219,7 +219,8 @@ bool jogar(Partida& p, const Lance& lance) {
 
 // ---------- Cópia e histórico ----------
 bool desfazer(Partida& p) {
-    // cap. 21: escreva aqui
+    // cap. 21: escreva aqui: o tabuleiro volta a ser o último de p.antes, os dois vetores encolhem,
+    // a vez volta e o empate combinado (cap. 22) deixa de valer
     (void)p;
     return false;
 }

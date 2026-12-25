@@ -54,6 +54,19 @@ g++ -std=c++20 -Wall -I contracts student-engine/programas/cap20-treino.cpp stud
 ./treino                                     # a semente e os lances: 22-18, quais, ver, desistir, fim
 ```
 
+No cap. 21 há um programa e uma função do motor. Escreva as quatro funções de texto no `student-engine/programas/cap21-comandos.cpp` e a `desfazer` no motor. O `confere-tudo.sh` compila os dois:
+
+```bash
+bash tests/confere-tudo.sh 21
+```
+
+Depois, cole as quatro funções no `cap21-treino.cpp` e jogue com comandos em texto:
+
+```bash
+g++ -std=c++20 -Wall -I contracts student-engine/programas/cap21-treino.cpp student-engine/motor.cpp -o treino
+./treino                                     # a semente e um comando por linha: 22-18, desfazer 2, quais, ajuda, fim
+```
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

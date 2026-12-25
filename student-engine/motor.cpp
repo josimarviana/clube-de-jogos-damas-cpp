@@ -125,9 +125,20 @@ Situacao situacao_da_partida(const vector<string>& t, char vez) {
     return EM_ANDAMENTO;
 }
 
+// ---------- As suas funções do cap. 19 ----------
+// Daqui em diante as funções recebem a ficha inteira: Partida e Lance estão em contracts/motor.h.
+
+// As casas das peças que o lance toma nesta partida; vetor vazio se ele não captura.
+// Olha a posição de antes do lance. Não muda nada.
+vector<int> pecas_tomadas(const Partida& p, const Lance& lance) {
+    // cap. 19: escreva aqui (uma captura toma uma peça; a cadeia é do cap. 24)
+    (void)p; (void)lance;
+    return {};
+}
+
 // ---------- O contrato ----------
 // As funções marcadas com "pronta" só ligam o contrato às suas. O & é do cap. 16.
-// A struct Partida é do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
+// As structs Partida e Lance são do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
 
 // ---------- Estado ----------
 Partida nova_partida() {
@@ -182,7 +193,8 @@ bool eh_legal(const Partida& p, const Lance& lance) {
 }
 
 bool jogar(Partida& p, const Lance& lance) {
-    // pronta: usa a sua fazer_jogada
+    // pronta até o cap. 18: usa a sua fazer_jogada.
+    // Cap. 19: guarde o lance em p.historico, com as capturadas, e o tabuleiro de antes em p.antes.
     if (!lance.paradas.empty()) {
         return false;                                  // captura em cadeia: cap. 24
     }

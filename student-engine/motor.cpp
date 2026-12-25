@@ -2,6 +2,7 @@
 // O contrato (o que cada função promete) está em contracts/motor.h. Não mude o contrato.
 // Para conferir: bash tests/confere.sh NN   (ou bash tests/confere-tudo.sh)
 #include "motor.h"
+#include <random>
 using namespace std;
 
 const int CASAS_POR_LINHA = 4;
@@ -136,6 +137,19 @@ vector<int> pecas_tomadas(const Partida& p, const Lance& lance) {
     return {};
 }
 
+// ---------- As suas funções do cap. 20 ----------
+
+// O gerador do computador (pronto). É a única variável global do motor: a semear e a
+// lance_do_computador são chamadas em momentos diferentes e precisam do mesmo gerador.
+mt19937 gerador;
+
+// Em que posição da lista está este lance? Compara origem, paradas e destino. -1 se não está.
+int posicao_do_lance(const vector<Lance>& lista, const Lance& procurado) {
+    // cap. 20: escreva aqui
+    (void)lista; (void)procurado;
+    return -1;
+}
+
 // ---------- O contrato ----------
 // As funções marcadas com "pronta" só ligam o contrato às suas. O & é do cap. 16.
 // As structs Partida e Lance são do cap. 19: até lá, basta saber que p.tabuleiro é o tabuleiro da partida.
@@ -178,13 +192,15 @@ int linha_coluna_para_casa(int linha, int coluna) {
 
 // ---------- Jogadas ----------
 std::vector<Lance> lances_legais(const Partida& p) {
-    // cap. 20: escreva aqui (lances simples). Cap. 24: captura obrigatória. Cap. 30: maioria e dama voadora.
+    // cap. 20: escreva aqui (um passo e a captura de uma peça, cada lance com as suas capturadas).
+    // Cap. 24: captura obrigatória. Cap. 30: maioria e dama voadora.
     (void)p;
     return {};
 }
 
 bool eh_legal(const Partida& p, const Lance& lance) {
-    // pronta: usa as suas jogada_valida e captura_valida. Cap. 20: passe a comparar com lances_legais.
+    // pronta: usa as suas jogada_valida e captura_valida.
+    // Cap. 20: troque por uma procura em lances_legais, com a sua posicao_do_lance.
     if (!lance.paradas.empty()) {
         return false;                                  // captura em cadeia: cap. 24
     }
@@ -222,7 +238,7 @@ bool combinar_empate(Partida& p) {
 
 // ---------- Adaptador (notação das damas) ----------
 std::string para_texto(const Lance& lance) {
-    // cap. 20: escreva aqui (os testes do cap. 20 em diante usam)
+    // cap. 20: escreva aqui. Com capturadas, o separador é x; as paradas entram no meio.
     (void)lance;
     return "";
 }
@@ -257,12 +273,13 @@ bool salvar_partida(const Partida& p, const std::string& arquivo) {
 
 // ---------- Jogador ----------
 void semear(unsigned semente) {
-    // cap. 20: escreva aqui (use std::mt19937 e a saída crua com %, nunca uniform_int_distribution)
+    // cap. 20: escreva aqui (gerador.seed põe o gerador no começo da sequência dessa semente)
     (void)semente;
 }
 
 Lance lance_do_computador(const Partida& p, int nivel) {
-    // cap. 20: escreva aqui o nível 0. Cap. 31: o nível 1.
+    // cap. 20: escreva aqui o nível 0: sorteie com o gerador e %, nunca com uniform_int_distribution.
+    // Cap. 31: o nível 1.
     (void)p; (void)nivel;
     return Lance();
 }

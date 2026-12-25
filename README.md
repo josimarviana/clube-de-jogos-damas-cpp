@@ -30,7 +30,7 @@ bash tests/confere.sh 15
 bash tests/confere-tudo.sh
 ```
 
-A partir do cap. 15, você escreve no `student-engine/motor.cpp`. No alto dele estão as funções dos caps. 15 a 17 e 19; mais abaixo, as do contrato. As marcadas com `pronta` já chamam as suas.
+A partir do cap. 15, você escreve no `student-engine/motor.cpp`. No alto dele estão as funções dos caps. 15 a 17, 19 e 20; mais abaixo, as do contrato. As marcadas com `pronta` já chamam as suas.
 
 Depois do cap. 17, jogue com o seu motor:
 
@@ -45,6 +45,13 @@ No cap. 18 não há função nova. Os testes dele valem no damas 0.5 e nas regra
 ```bash
 g++ -std=c++20 -Wall -I contracts student-engine/programas/cap19-casos.cpp student-engine/motor.cpp -o casos
 ./casos
+```
+
+Depois do cap. 20, o computador joga de pretas, com os lances que o seu motor lista:
+
+```bash
+g++ -std=c++20 -Wall -I contracts student-engine/programas/cap20-treino.cpp student-engine/motor.cpp -o treino
+./treino                                     # a semente e os lances: 22-18, quais, ver, desistir, fim
 ```
 
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.

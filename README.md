@@ -40,6 +40,13 @@ g++ -std=c++20 -Wall -I contracts student-engine/programas/cap17-damas.cpp stude
 ./damas < examples/partidas/mesa-1.txt       # uma partida gravada
 ```
 
+No cap. 18 não há função nova. Os testes dele valem no damas 0.5 e nas regras completas: rode `bash tests/confere.sh 18` depois de cada mudança dos caps. 19 a 31. O caderno de casos diz o que ainda falta para o torneio (no fim do livro, `faltam 0`):
+
+```bash
+g++ -std=c++20 -Wall -I contracts student-engine/programas/cap18-casos.cpp student-engine/motor.cpp -o casos
+./casos
+```
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

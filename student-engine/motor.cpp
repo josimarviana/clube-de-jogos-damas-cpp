@@ -133,7 +133,7 @@ Situacao situacao_da_partida(const vector<string>& t, char vez) {
 // As casas das peças que o lance toma nesta partida; vetor vazio se ele não captura.
 // Olha a posição de antes do lance. Não muda nada.
 vector<int> pecas_tomadas(const Partida& p, const Lance& lance) {
-    // cap. 19: escreva aqui (uma captura toma uma peça; a cadeia é do cap. 24)
+    // cap. 19: escreva aqui (uma captura toma uma peça; a cadeia é do cap. 30)
     (void)p; (void)lance;
     return {};
 }
@@ -194,7 +194,8 @@ int linha_coluna_para_casa(int linha, int coluna) {
 // ---------- Jogadas ----------
 std::vector<Lance> lances_legais(const Partida& p) {
     // cap. 20: escreva aqui (um passo e a captura de uma peça, cada lance com as suas capturadas).
-    // Cap. 24: captura obrigatória. Cap. 30: maioria e dama voadora.
+    // Cap. 24: captura obrigatória; antes, escreva os seus testes em programas/cap24-testes.cpp.
+    // Cap. 30: a cadeia, a maioria e a dama voadora.
     (void)p;
     return {};
 }
@@ -203,7 +204,7 @@ bool eh_legal(const Partida& p, const Lance& lance) {
     // pronta: usa as suas jogada_valida e captura_valida.
     // Cap. 20: troque por uma procura em lances_legais, com a sua posicao_do_lance.
     if (!lance.paradas.empty()) {
-        return false;                                  // captura em cadeia: cap. 24
+        return false;                                  // captura em cadeia: cap. 30
     }
     return jogada_valida(p.tabuleiro, p.vez, lance.origem, lance.destino)
         || captura_valida(p.tabuleiro, p.vez, lance.origem, lance.destino);
@@ -213,7 +214,7 @@ bool jogar(Partida& p, const Lance& lance) {
     // pronta até o cap. 18: usa a sua fazer_jogada.
     // Cap. 19: guarde o lance em p.historico, com as capturadas, e o tabuleiro de antes em p.antes.
     if (!lance.paradas.empty()) {
-        return false;                                  // captura em cadeia: cap. 24
+        return false;                                  // captura em cadeia: cap. 30
     }
     return fazer_jogada(p.tabuleiro, p.vez, lance.origem, lance.destino);
 }

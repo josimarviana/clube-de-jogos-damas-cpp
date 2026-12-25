@@ -5,6 +5,7 @@
 #   NN.entrada + NN.saida   a saída tem de ser igual, linha por linha
 #   NN.entrada + NN.contem  cada linha de .contem tem de aparecer na saída
 #   NN.nao-compila.cpp      um programa que o compilador tem de recusar (o erro é de propósito)
+#   extra.sh                uma conferência a mais (no cap. 24, a dos seus testes)
 #   teste_capNN.cpp         compilado com todos os .cpp da pasta MOTOR (padrão: student-engine) e rodado de tests/
 #                           (os programas com main ficam em programas/, fora dessa conta)
 set -u
@@ -49,5 +50,6 @@ for src in "$DIR"/teste_cap*.cpp; do
   else falhas=$((falhas+1)); echo "FALHOU $(basename "$src") não compilou"; fi
   rm -f "$bin"
 done
+[ -e "$DIR/extra.sh" ] && . "$DIR/extra.sh"   # cap. 24: os seus testes também são testados
 echo "cap. $CAP: $acertos ok, $falhas falharam"
 [ $falhas -eq 0 ]

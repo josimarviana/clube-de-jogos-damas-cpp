@@ -15,5 +15,9 @@ int main() {
     Partida c = posicao(BRANCAS, {{9, PEAO_BRANCO}, {6, PEAO_PRETO}, {7, PEAO_PRETO}, {32, PEAO_PRETO}});
     confere(jogar(c, lance("9x2x11")), "limite: a cadeia passa pela última linha");
     confere(na_casa(c, 11) == PEAO_BRANCO && na_casa(c, 2) == VAZIA, "limite: quem só passa pela última linha não vira dama");
+    Partida s = posicao(BRANCAS, {{22, PEAO_BRANCO}, {17, PEAO_PRETO}, {9, PEAO_PRETO}, {1, PEAO_PRETO}});
+    std::vector<std::string> cadeia = {"22x13x6"};
+    confere(legais_em_texto(s) == cadeia, "normal: a cadeia vai até o fim (22x13x6)");
+    confere(!eh_legal(s, lance("22x13")), "inválido: parar a cadeia no meio");
     return resumo();
 }

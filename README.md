@@ -101,6 +101,20 @@ echo "9 10000" | ./macaco > linhas.txt
 ./treino23 < linhas.txt
 ```
 
+No cap. 24, os testes são seus. Escreva-os em `student-engine/programas/cap24-testes.cpp` **antes** de mudar a regra, e veja o primeiro falhar:
+
+```bash
+make testes24                                # os seus testes, com o seu motor
+```
+
+Depois escreva a `obrigar_captura`, use-a na `lances_legais` e confira:
+
+```bash
+bash tests/confere.sh 24
+```
+
+Além dos testes do autor, ele roda os seus: no seu motor, onde têm de passar, e em oito motores errados de propósito (`tests/cap24/defeitos.cpp`), que os seus testes têm de reprovar. Se você já dividiu o `motor.cpp`, troque `motor.o` pelos seus arquivos também na regra do `testes24`.
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

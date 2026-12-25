@@ -29,5 +29,10 @@ conferir.o: student-engine/conferir.cpp contracts/conferir.h contracts/motor.h c
 macaco: student-engine/programas/cap23-macaco.cpp
 	g++ $(OPCOES) student-engine/programas/cap23-macaco.cpp -o macaco
 
+# Cap. 24: os seus testes, com o seu motor. O "assert" para no primeiro que falhar.
+testes24: student-engine/programas/cap24-testes.cpp comandos.o motor.o
+	g++ $(OPCOES) -I tests student-engine/programas/cap24-testes.cpp comandos.o motor.o -o testes24
+	./testes24
+
 limpar:
-	rm -f *.o treino treino23 macaco
+	rm -f *.o treino treino23 macaco testes24

@@ -8,7 +8,7 @@ Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cad
 
 | Pasta | O que é |
 |---|---|
-| `contracts/` | o contrato: `motor.h` (o jogo), `comandos.h` (os comandos digitados, cap. 22) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
+| `contracts/` | o contrato: `motor.h` (o jogo), `comandos.h` (os comandos digitados, cap. 22), `conferir.h` (por que um lance foi recusado, cap. 23) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
 | `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, os programas dos caps. 3 a 14 e o `cap17-damas.cpp`, que joga uma partida com o seu motor |
 | `tests/` | os testes de cada capítulo, em `tests/capNN/` |
 | `examples/` | posições para carregar e partidas gravadas para repetir |
@@ -83,6 +83,22 @@ Os testes compilam todos os `.cpp` da pasta `student-engine/`. Por isso, os prog
 
 ```bash
 g++ -std=c++20 -Wall -I contracts student-engine/programas/cap22-treino.cpp student-engine/*.cpp -o treino
+```
+
+No cap. 23, escreva as três funções do `student-engine/conferir.cpp`. O `contracts/conferir.h` diz o que cada uma promete:
+
+```bash
+bash tests/confere.sh 23
+make treino23                                # o treino que explica por que recusou
+./treino23
+```
+
+Se você já dividiu o `motor.cpp`, troque `motor.o` pelos seus arquivos também na regra do `treino23`. Para ver se alguma linha derruba o jogo, use o macaco, que digita ao acaso (a semente e a quantidade de linhas):
+
+```bash
+make macaco
+echo "9 10000" | ./macaco > linhas.txt
+./treino23 < linhas.txt
 ```
 
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.

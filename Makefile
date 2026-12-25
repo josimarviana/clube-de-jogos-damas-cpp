@@ -12,9 +12,22 @@ comandos.o: student-engine/comandos.cpp contracts/comandos.h
 	g++ $(OPCOES) -c student-engine/comandos.cpp
 
 # Cap. 22: quando dividir o motor.cpp, troque esta regra por uma para cada arquivo novo
-# e ponha todos os .o nas duas linhas do treino.
+# e ponha todos os .o nas linhas do treino e do treino23.
 motor.o: student-engine/motor.cpp contracts/motor.h
 	g++ $(OPCOES) -c student-engine/motor.cpp
 
+# Cap. 23: o treino que explica as recusas. Para jogar: make treino23
+treino23: cap23-treino.o conferir.o comandos.o motor.o
+	g++ cap23-treino.o conferir.o comandos.o motor.o -o treino23
+
+cap23-treino.o: student-engine/programas/cap23-treino.cpp contracts/motor.h contracts/comandos.h contracts/conferir.h
+	g++ $(OPCOES) -c student-engine/programas/cap23-treino.cpp
+
+conferir.o: student-engine/conferir.cpp contracts/conferir.h contracts/motor.h contracts/comandos.h
+	g++ $(OPCOES) -c student-engine/conferir.cpp
+
+macaco: student-engine/programas/cap23-macaco.cpp
+	g++ $(OPCOES) student-engine/programas/cap23-macaco.cpp -o macaco
+
 limpar:
-	rm -f *.o treino
+	rm -f *.o treino treino23 macaco

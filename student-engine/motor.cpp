@@ -1,6 +1,7 @@
 // motor.cpp: o SEU motor de damas. Cada função começa vazia e você a escreve no capítulo indicado.
 // O contrato (o que cada função promete) está em contracts/motor.h. Não mude o contrato.
 // Para conferir: bash tests/confere.sh NN   (ou bash tests/confere-tudo.sh)
+// No cap. 22 você divide este arquivo por assunto. Os testes compilam todos os .cpp desta pasta.
 #include "motor.h"
 #include <random>
 using namespace std;
@@ -232,7 +233,8 @@ Situacao situacao(const Partida& p) {
 }
 
 bool combinar_empate(Partida& p) {
-    // cap. 22: escreva aqui
+    // cap. 22: escreva aqui. Com o empate combinado, a situacao diz EMPATE, nenhum lance é legal
+    // e a jogar recusa tudo.
     (void)p;
     return false;
 }

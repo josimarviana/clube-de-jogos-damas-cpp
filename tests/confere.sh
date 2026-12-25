@@ -5,7 +5,8 @@
 #   NN.entrada + NN.saida   a saída tem de ser igual, linha por linha
 #   NN.entrada + NN.contem  cada linha de .contem tem de aparecer na saída
 #   NN.nao-compila.cpp      um programa que o compilador tem de recusar (o erro é de propósito)
-#   teste_capNN.cpp         compilado com o motor de MOTOR (padrão: student-engine) e rodado de tests/
+#   teste_capNN.cpp         compilado com todos os .cpp da pasta MOTOR (padrão: student-engine) e rodado de tests/
+#                           (os programas com main ficam em programas/, fora dessa conta)
 set -u
 CAP="$1"; PROG="${2:-}"
 DIR="$(cd "$(dirname "$0")" && pwd)/cap$CAP"
@@ -39,7 +40,7 @@ MOTOR="${MOTOR:-$RAIZ/student-engine}"
 for src in "$DIR"/teste_cap*.cpp; do
   [ -e "$src" ] || continue
   bin="$(mktemp)"
-  if "$CXX" -std=c++20 -Wall -Wextra -pedantic -I "$RAIZ/contracts" -I "$TESTS" "$src" "$MOTOR/motor.cpp" "$MOTOR/torneio.cpp" -o "$bin"; then
+  if "$CXX" -std=c++20 -Wall -Wextra -pedantic -I "$RAIZ/contracts" -I "$TESTS" "$src" "$MOTOR"/*.cpp -o "$bin"; then
     saida="$(cd "$TESTS" && timeout 60 "$bin")"; codigo=$?
     echo "$saida"
     a=$(grep -c '^ok' <<< "$saida"); f=$(grep -c '^FALHOU' <<< "$saida")

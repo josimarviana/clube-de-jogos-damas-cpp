@@ -9,3 +9,5 @@ jobs:
         run: RELATORIO=1 bash tests/confere-tudo.sh todos
       - name: Os capítulos marcados em capitulos-feitos.txt passam
         run: bash tests/confere-tudo.sh
+      - name: O Makefile monta o treino
+        run: make && printf '9\nfim\n' | ./treino

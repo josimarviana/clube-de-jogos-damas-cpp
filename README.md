@@ -8,7 +8,7 @@ Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cad
 
 | Pasta | O que é |
 |---|---|
-| `contracts/` | o contrato: `motor.h` (o jogo) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
+| `contracts/` | o contrato: `motor.h` (o jogo), `comandos.h` (os comandos digitados, cap. 22) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
 | `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, os programas dos caps. 3 a 14 e o `cap17-damas.cpp`, que joga uma partida com o seu motor |
 | `tests/` | os testes de cada capítulo, em `tests/capNN/` |
 | `examples/` | posições para carregar e partidas gravadas para repetir |
@@ -65,6 +65,24 @@ Depois, cole as quatro funções no `cap21-treino.cpp` e jogue com comandos em t
 ```bash
 g++ -std=c++20 -Wall -I contracts student-engine/programas/cap21-treino.cpp student-engine/motor.cpp -o treino
 ./treino                                     # a semente e um comando por linha: 22-18, desfazer 2, quais, ajuda, fim
+```
+
+No cap. 22 o jogo se divide em arquivos. São três tarefas:
+
+1. leve as quatro funções de texto do seu `cap21-comandos.cpp` para o `student-engine/comandos.cpp`, sem a `struct` e sem a lista, que já estão em `contracts/comandos.h`;
+2. escreva a `combinar_empate` e ajuste a `situacao`, a `lances_legais` e a `jogar`;
+3. divida o `motor.cpp` por assunto, um arquivo por vez, e atualize o `Makefile`.
+
+```bash
+bash tests/confere.sh 22
+make                                         # compila só o que mudou e cria o programa treino
+./treino                                     # agora com o comando empate
+```
+
+Os testes compilam todos os `.cpp` da pasta `student-engine/`. Por isso, os programas com `main` ficam em `student-engine/programas/`. Depois da divisão, troque `student-engine/motor.cpp` por `student-engine/*.cpp` nos comandos dos caps. 17 a 20, e use o `cap22-treino.cpp` no lugar do `cap21-treino.cpp`, que tem a própria cópia das funções. No Git Bash do Windows, que não traz o `make`:
+
+```bash
+g++ -std=c++20 -Wall -I contracts student-engine/programas/cap22-treino.cpp student-engine/*.cpp -o treino
 ```
 
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.

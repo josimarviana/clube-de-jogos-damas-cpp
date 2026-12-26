@@ -115,6 +115,16 @@ bash tests/confere.sh 24
 
 Além dos testes do autor, ele roda os seus: no seu motor, onde têm de passar, e em oito motores errados de propósito (`tests/cap24/defeitos.cpp`), que os seus testes têm de reprovar. Se você já dividiu o `motor.cpp`, troque `motor.o` pelos seus arquivos também na regra do `testes24`.
 
+No cap. 25, escreva as três funções do `student-engine/posicoes.cpp`. O `contracts/posicoes.h` traz o formato dos arquivos e o que cada uma promete. Depois faça a `carregar_posicao`, do motor, chamar a `abrir_posicao`:
+
+```bash
+bash tests/confere.sh 25
+make problemas                               # os problemas do clube, um em cada arquivo
+./problemas
+```
+
+Rode o `./problemas` na raiz do repositório: é de lá que ele procura a pasta `examples/posicoes/`. O `rascunho.txt` está errado de propósito. Para acrescentar um problema, crie o arquivo e ponha o nome dele na `lista.txt`. Se você já dividiu o `motor.cpp`, ponha o `posicoes.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `abrir_posicao`.
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

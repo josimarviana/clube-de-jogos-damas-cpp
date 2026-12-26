@@ -264,7 +264,7 @@ bool de_texto(const std::string& texto, Lance& lance) {
 
 // ---------- Arquivos ----------
 bool carregar_posicao(const std::string& arquivo, Partida& p) {
-    // cap. 25: escreva aqui
+    // cap. 25: escreva aqui (inclua "posicoes.h" e chame a abrir_posicao)
     (void)arquivo; (void)p;
     return false;
 }

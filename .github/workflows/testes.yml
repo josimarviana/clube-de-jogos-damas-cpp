@@ -13,3 +13,5 @@ jobs:
         run: make && printf '9\nfim\n' | ./treino
       - name: O Makefile monta o treino do cap. 23 e o macaco
         run: make treino23 macaco && echo '9 1000' | ./macaco | head -3
+      - name: O Makefile monta os problemas do cap. 25
+        run: make problemas && printf '1\nfim\n' | ./problemas

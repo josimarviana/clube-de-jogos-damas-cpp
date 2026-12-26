@@ -61,8 +61,15 @@ porta: cap27-porta.o torneio.o
 cap27-porta.o: student-engine/programas/cap27-porta.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/programas/cap27-porta.cpp
 
+# Cap. 28: a tabela do mural. Para usar: make mural
+mural: cap28-mural.o torneio.o
+	g++ cap28-mural.o torneio.o -o mural
+
+cap28-mural.o: student-engine/programas/cap28-mural.cpp contracts/torneio.h
+	g++ $(OPCOES) -c student-engine/programas/cap28-mural.cpp
+
 torneio.o: student-engine/torneio.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/torneio.cpp
 
 limpar:
-	rm -f *.o treino treino23 macaco testes24 problemas mesa porta
+	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural

@@ -33,9 +33,18 @@ const int FOLGA = 0;
 const int NAO_INSCRITO = -1;
 int mesa_de(const std::vector<std::string>& nomes_em_ordem, const std::string& nome);
 
-// Cap. 28: critério da tabela: mais pontos; no empate, mais vitórias; depois, ordem alfabética.
+// Cap. 28: a ordem da tabela. Mais pontos; no empate, mais vitórias; depois, ordem alfabética (a do operador <).
+// true só quando a vem antes de b. Ninguém vem antes de si mesmo. O campo partidas não conta.
 bool vem_antes(const Inscrito& a, const Inscrito& b);
-std::vector<Inscrito> tabela(const std::vector<Inscrito>& inscritos);   // devolve uma cópia ordenada
+
+// Dois jeitos de pôr a própria lista na ordem da vem_antes, sem usar std::sort.
+// Por seleção: a cada volta, escolhe quem vem antes de todos os que sobraram e o troca para o lugar dele.
+// Por inserção: a cada volta, leva a próxima pessoa para o lugar dela entre as que já estão em ordem.
+void ordenar_por_selecao(std::vector<Inscrito>& lista);
+void ordenar_por_insercao(std::vector<Inscrito>& lista);
+
+// A tabela do torneio: uma cópia, na ordem da vem_antes. A lista que chega não muda.
+std::vector<Inscrito> tabela(const std::vector<Inscrito>& inscritos);
 
 // Cap. 29: quantas partidas tem um torneio eliminatório com n inscritos (recursão). -1 se n < 1.
 int partidas_eliminatorio(int inscritos);

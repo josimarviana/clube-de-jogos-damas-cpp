@@ -26,13 +26,23 @@ int mesa_de(const std::vector<std::string>& nomes_em_ordem, const std::string& n
 }
 
 bool vem_antes(const Inscrito& a, const Inscrito& b) {
-    // cap. 28: escreva aqui
+    // cap. 28: escreva aqui (um critério por vez; o seguinte só decide se o anterior empatou)
     (void)a; (void)b;
     return false;
 }
 
+void ordenar_por_selecao(std::vector<Inscrito>& lista) {
+    // cap. 28: escreva aqui (ache o primeiro dos que sobraram e use std::swap)
+    (void)lista;
+}
+
+void ordenar_por_insercao(std::vector<Inscrito>& lista) {
+    // cap. 28: escreva aqui (guarde a pessoa, empurre quem vem depois dela, ponha no buraco)
+    (void)lista;
+}
+
 std::vector<Inscrito> tabela(const std::vector<Inscrito>& inscritos) {
-    // cap. 28: escreva aqui (copie, ordene com std::sort e vem_antes, devolva a cópia)
+    // cap. 28: escreva aqui (copie, ordene a cópia com std::sort e vem_antes, devolva a cópia)
     return inscritos;
 }
 

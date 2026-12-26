@@ -145,6 +145,15 @@ make porta                                   # quem chega digita o nome e lê a 
 ./porta examples/torneio/lista-do-bruno.txt  # esta tem de ser recusada
 ```
 
+No cap. 28, escreva as quatro funções seguintes do mesmo arquivo: `vem_antes`, `ordenar_por_selecao`, `ordenar_por_insercao` e `tabela`. As do cap. 27 têm de estar prontas para o mural:
+
+```bash
+bash tests/confere.sh 28
+make mural                                     # a tabela que vai para a parede
+./mural                                        # depois da primeira rodada
+./mural examples/torneio/rodadas-1-e-2.txt     # depois da segunda
+```
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

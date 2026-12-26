@@ -1,0 +1,8 @@
+# primeira rodada
+Elisa venceu Davi
+Carla venceu Dani
+Ana empatou com Bruno
+# segunda rodada; o Davi folgou
+Carla venceu Elisa
+Fábio venceu Bruno
+Ana empatou com Dani

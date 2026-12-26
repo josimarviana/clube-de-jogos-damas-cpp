@@ -17,3 +17,5 @@ jobs:
         run: make problemas && printf '1\nfim\n' | ./problemas
       - name: O Makefile monta a mesa do cap. 26
         run: make mesa && printf 'teste\nver\nfim\n' | ./mesa
+      - name: O Makefile monta a porta do cap. 27
+        run: make porta && printf 'Carla\nfim\n' | ./porta

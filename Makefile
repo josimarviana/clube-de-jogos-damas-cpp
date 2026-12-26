@@ -54,5 +54,15 @@ cap26-mesa.o: student-engine/programas/cap26-mesa.cpp contracts/motor.h contract
 partidas.o: student-engine/partidas.cpp contracts/partidas.h contracts/posicoes.h contracts/motor.h contracts/comandos.h
 	g++ $(OPCOES) -c student-engine/partidas.cpp
 
+# Cap. 27: a porta do torneio. Para usar: make porta
+porta: cap27-porta.o torneio.o
+	g++ cap27-porta.o torneio.o -o porta
+
+cap27-porta.o: student-engine/programas/cap27-porta.cpp contracts/torneio.h
+	g++ $(OPCOES) -c student-engine/programas/cap27-porta.cpp
+
+torneio.o: student-engine/torneio.cpp contracts/torneio.h
+	g++ $(OPCOES) -c student-engine/torneio.cpp
+
 limpar:
-	rm -f *.o treino treino23 macaco testes24 problemas mesa
+	rm -f *.o treino treino23 macaco testes24 problemas mesa porta

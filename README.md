@@ -136,6 +136,15 @@ make mesa                                    # a partida que continua amanhã
 
 O `./mesa` guarda cada partida em `nome.partida`, na pasta de onde você o rodou, e o Git não versiona esses arquivos. Se você já dividiu o `motor.cpp`, ponha o `partidas.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `escrever_partida`.
 
+No cap. 27, escreva as quatro primeiras funções do `student-engine/torneio.cpp`. O `contracts/torneio.h` diz o que cada uma promete:
+
+```bash
+bash tests/confere.sh 27
+make porta                                   # quem chega digita o nome e lê a mesa
+./porta
+./porta examples/torneio/lista-do-bruno.txt  # esta tem de ser recusada
+```
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

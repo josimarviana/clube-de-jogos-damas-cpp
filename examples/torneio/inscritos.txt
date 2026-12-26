@@ -1,0 +1,8 @@
+# inscritos na primeira rodada, um por linha, em ordem alfabética
+Ana
+Bruno
+Carla
+Dani
+Davi
+Elisa
+Fábio

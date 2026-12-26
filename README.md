@@ -154,6 +154,15 @@ make mural                                     # a tabela que vai para a parede
 ./mural examples/torneio/rodadas-1-e-2.txt     # depois da segunda
 ```
 
+No cap. 29, escreva as três últimas funções do mesmo arquivo, com recursão: `partidas_eliminatorio`, `rodadas_eliminatorio` e `folgas_eliminatorio`:
+
+```bash
+bash tests/confere.sh 29
+make chave                                     # a fase final em que quem perde sai
+./chave                                        # os sete do clube
+./chave 40                                     # a escola inteira
+```
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

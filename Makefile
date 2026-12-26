@@ -68,8 +68,15 @@ mural: cap28-mural.o torneio.o
 cap28-mural.o: student-engine/programas/cap28-mural.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/programas/cap28-mural.cpp
 
+# Cap. 29: a fase final em que quem perde sai. Para usar: make chave
+chave: cap29-chave.o torneio.o
+	g++ cap29-chave.o torneio.o -o chave
+
+cap29-chave.o: student-engine/programas/cap29-chave.cpp contracts/torneio.h
+	g++ $(OPCOES) -c student-engine/programas/cap29-chave.cpp
+
 torneio.o: student-engine/torneio.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/torneio.cpp
 
 limpar:
-	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural
+	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural chave

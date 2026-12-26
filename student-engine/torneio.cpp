@@ -47,7 +47,19 @@ std::vector<Inscrito> tabela(const std::vector<Inscrito>& inscritos) {
 }
 
 int partidas_eliminatorio(int inscritos) {
-    // cap. 29: escreva aqui (recursão)
+    // cap. 29: escreva aqui (recursão: as partidas desta rodada mais as do torneio que sobra)
+    (void)inscritos;
+    return -1;
+}
+
+int rodadas_eliminatorio(int inscritos) {
+    // cap. 29: escreva aqui (o mesmo desenho: o que esta rodada acrescenta?)
+    (void)inscritos;
+    return -1;
+}
+
+int folgas_eliminatorio(int inscritos) {
+    // cap. 29: escreva aqui (n % 2 diz se alguém folga nesta rodada)
     (void)inscritos;
     return -1;
 }

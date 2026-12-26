@@ -46,7 +46,12 @@ void ordenar_por_insercao(std::vector<Inscrito>& lista);
 // A tabela do torneio: uma cópia, na ordem da vem_antes. A lista que chega não muda.
 std::vector<Inscrito> tabela(const std::vector<Inscrito>& inscritos);
 
-// Cap. 29: quantas partidas tem um torneio eliminatório com n inscritos (recursão). -1 se n < 1.
-int partidas_eliminatorio(int inscritos);
+// Cap. 29: o torneio eliminatório (recursão). Em cada rodada, as pessoas jogam duas a duas; quem perde sai.
+// Com número ímpar, uma pessoa folga e passa direto. Acaba quando sobra uma. Com um inscrito, não há rodada.
+// Partida empatada se joga de novo até alguém vencer, e conta como uma só.
+// As três: -1 se inscritos < 1; valem para qualquer int, porque cada chamada joga uma rodada inteira.
+int partidas_eliminatorio(int inscritos);   // quantas partidas no total
+int rodadas_eliminatorio(int inscritos);    // quantas rodadas
+int folgas_eliminatorio(int inscritos);     // quantas vezes alguém folga
 
 #endif

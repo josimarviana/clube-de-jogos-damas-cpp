@@ -125,6 +125,17 @@ make problemas                               # os problemas do clube, um em cada
 
 Rode o `./problemas` na raiz do repositório: é de lá que ele procura a pasta `examples/posicoes/`. O `rascunho.txt` está errado de propósito. Para acrescentar um problema, crie o arquivo e ponha o nome dele na `lista.txt`. Se você já dividiu o `motor.cpp`, ponha o `posicoes.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `abrir_posicao`.
 
+No cap. 26, escreva as quatro funções do `student-engine/partidas.cpp`. O `contracts/partidas.h` traz o formato e o que cada uma promete. Depois escreva a `salvar_partida`, do motor, e faça a `carregar_posicao` chamar a `abrir_partida`, que também lê os arquivos do cap. 25:
+
+```bash
+bash tests/confere.sh 26
+bash tests/confere.sh 25                     # continua passando
+make mesa                                    # a partida que continua amanhã
+./mesa
+```
+
+O `./mesa` guarda cada partida em `nome.partida`, na pasta de onde você o rodou, e o Git não versiona esses arquivos. Se você já dividiu o `motor.cpp`, ponha o `partidas.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `escrever_partida`.
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

@@ -12,3 +12,7 @@ tests/cap26/vazia.txt
 linhas.txt
 /testes24
 /problemas
+tests/cap26/salva.txt.novo
+/mesa
+/*.partida
+/*.partida.novo

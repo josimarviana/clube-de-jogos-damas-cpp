@@ -163,6 +163,16 @@ make chave                                     # a fase final em que quem perde 
 ./chave 40                                     # a escola inteira
 ```
 
+No cap. 30, o motor ganha a cadeia, a lei da maioria e a dama que voa. As mudanças ficam na `lances_legais` e na `jogar`:
+
+```bash
+bash tests/confere.sh 30
+make cadeias                                   # o que a regra deixa jogar numa posição
+./cadeias                                      # a mesa da Elisa
+```
+
+E o caderno de casos do cap. 19 tem de dizer `faltam 0 de 10`.
+
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 
 ## A CI

@@ -75,8 +75,15 @@ chave: cap29-chave.o torneio.o
 cap29-chave.o: student-engine/programas/cap29-chave.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/programas/cap29-chave.cpp
 
+# Cap. 30: o que a regra deixa jogar numa posição. Para usar: make cadeias
+cadeias: cap30-cadeias.o partidas.o posicoes.o motor.o
+	g++ cap30-cadeias.o partidas.o posicoes.o motor.o -o cadeias
+
+cap30-cadeias.o: student-engine/programas/cap30-cadeias.cpp contracts/motor.h contracts/posicoes.h
+	g++ $(OPCOES) -c student-engine/programas/cap30-cadeias.cpp
+
 torneio.o: student-engine/torneio.cpp contracts/torneio.h
 	g++ $(OPCOES) -c student-engine/torneio.cpp
 
 limpar:
-	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural chave
+	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural chave cadeias

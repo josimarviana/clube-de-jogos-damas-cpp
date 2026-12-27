@@ -141,6 +141,15 @@ string titulo_da_vez(const Mesa& mesa) {
     return vez(mesa.partida) == BRANCAS ? "Vez das brancas" : "Vez das pretas";
 }
 
+// Uma cadeia comprida não cabe na coluna: fica só o começo e o fim.
+string lance_curto(const Letras& letras, const Lance& lance) {
+    string texto = para_texto(lance);
+    if (largura_do(letras.normal, texto, 15) > 112) {
+        texto = to_string(lance.origem) + "x...x" + to_string(lance.destino);
+    }
+    return texto;
+}
+
 // Os últimos lances, dois por linha, como na súmula do torneio.
 void desenhar_sumula(const Letras& letras, const Mesa& mesa, float y) {
     DrawRectangle(PAINEL_X, y, PAINEL_L, 176, WHITE);
@@ -151,9 +160,9 @@ void desenhar_sumula(const Letras& letras, const Mesa& mesa, float y) {
     for (int n = primeira; n < linhas; n++) {
         float altura = y + 8 + 20 * (n - primeira);
         escrever(letras.normal, to_string(n + 1) + ".", PAINEL_X + 10, altura, 15, CINZA);
-        escrever(letras.normal, para_texto(lances[2 * n]), PAINEL_X + 44, altura, 15, VINHO_ESCURO);
+        escrever(letras.normal, lance_curto(letras, lances[2 * n]), PAINEL_X + 44, altura, 15, VINHO_ESCURO);
         if (2 * n + 1 < (int)lances.size()) {
-            escrever(letras.normal, para_texto(lances[2 * n + 1]), PAINEL_X + 164, altura, 15, VINHO_ESCURO);
+            escrever(letras.normal, lance_curto(letras, lances[2 * n + 1]), PAINEL_X + 164, altura, 15, VINHO_ESCURO);
         }
     }
 }

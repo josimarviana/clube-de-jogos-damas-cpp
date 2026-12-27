@@ -137,7 +137,14 @@ void testar_computador() {
 
     clicar(mesa, 22);
     clicar(mesa, 18);
+    passar_o_tempo(mesa, 9.0);
+    mesa.nivel_das_pretas = PESSOA;
+    passar_o_tempo(mesa, 9.1);
+    mesa.nivel_das_pretas = 0;
+    passar_o_tempo(mesa, 50.0);
+    confere(lances_jogados(mesa) == 1, "trocar quem joga no meio da pausa recomeça a pausa");
     legais_de_mentira = {};
+    mesa.hora_de_jogar = -1;
     passar_o_tempo(mesa, 10.0);
     passar_o_tempo(mesa, 11.0);
     confere(mesa.nivel_das_pretas == PESSOA && !mesa.recado.empty(), "motor sem lance_do_computador: avisa e desiste");

@@ -49,7 +49,7 @@ using Funcao = void (*)(Lista&);
 
 void conferir_ordenacao(const std::string& nome, Funcao ordenar) {
     std::cout << nome << "\n";
-    const Lista certa = {ins("Carla", 4, 2, 2), ins("Elisa", 2, 1, 2), ins("Fábio", 2, 1, 1), ins("Ana", 2, 0, 2),
+    const Lista certa = {ins("Carla", 4, 2, 2), ins("Elisa", 2, 1, 2), ins("Fernanda", 2, 1, 1), ins("Ana", 2, 0, 2),
                          ins("Bruno", 1, 0, 2)};
     std::vector<int> posicoes = {0, 1, 2, 3, 4};
     bool todas = true;
@@ -91,7 +91,7 @@ int main() {
     confere(!vem_antes(ins("Ana", 2, 0, 2), ins("Zeca", 2, 1, 2)), "e o contrário é falso");
     confere(vem_antes(ins("Carla", 2, 1, 1), ins("Elisa", 2, 1, 1)) && !vem_antes(ins("Elisa", 2, 1, 1), ins("Carla", 2, 1, 1)),
             "pontos e vitórias iguais: vale a ordem alfabética");
-    confere(!vem_antes(ins("Fábio", 0, 0, 0), ins("Dani", 0, 0, 1)) && vem_antes(ins("Dani", 0, 0, 1), ins("Fábio", 0, 0, 0)),
+    confere(!vem_antes(ins("Fernanda", 0, 0, 0), ins("Dani", 0, 0, 1)) && vem_antes(ins("Dani", 0, 0, 1), ins("Fernanda", 0, 0, 0)),
             "o número de partidas não conta");
     confere(!vem_antes(ins("Ana", 2, 1, 1), ins("Ana", 2, 1, 1)), "inválido: ninguém vem antes de si mesmo");
     Lista grupo;
@@ -121,11 +121,11 @@ int main() {
     confere(iguais(v, antes), "a lista original não muda");
     confere(tabela({}).empty(), "limite: torneio sem inscritos");
     Lista chegada = {ins("Elisa", 2, 1, 1), ins("Davi", 0, 0, 1), ins("Carla", 2, 1, 1), ins("Dani", 0, 0, 1),
-                     ins("Ana", 1, 0, 1), ins("Bruno", 1, 0, 1), ins("Fábio", 0, 0, 0)};
+                     ins("Ana", 1, 0, 1), ins("Bruno", 1, 0, 1), ins("Fernanda", 0, 0, 0)};
     Lista outra = chegada;
     std::reverse(outra.begin(), outra.end());
     Lista esperada = {ins("Carla", 2, 1, 1), ins("Elisa", 2, 1, 1), ins("Ana", 1, 0, 1), ins("Bruno", 1, 0, 1),
-                      ins("Dani", 0, 0, 1), ins("Davi", 0, 0, 1), ins("Fábio", 0, 0, 0)};
+                      ins("Dani", 0, 0, 1), ins("Davi", 0, 0, 1), ins("Fernanda", 0, 0, 0)};
     confere(iguais(tabela(chegada), esperada) && iguais(tabela(outra), esperada), "a primeira rodada: a mesma tabela, em qualquer ordem de chegada");
     confere(tabela(Lista(1000, ins("Ana", 2, 1, 1))).size() == 1000, "mil linhas iguais não derrubam o programa");
     Lista muitos = embaralhada(em_ordem(60000));

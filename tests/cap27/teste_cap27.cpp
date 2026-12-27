@@ -13,8 +13,8 @@ Nomes lista_de(int n) {
 }
 
 int main() {
-    const Nomes clube = {"Ana", "Bruno", "Carla", "Dani", "Davi", "Elisa", "Fábio"};
-    const Nomes do_bruno = {"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fábio", "Carla"};
+    const Nomes clube = {"Ana", "Bruno", "Carla", "Dani", "Davi", "Elisa", "Fernanda"};
+    const Nomes do_bruno = {"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fernanda", "Carla"};
 
     std::cout << "a ordem\n";
     confere(fora_de_ordem(clube) == -1, "a lista do clube está em ordem");
@@ -27,7 +27,7 @@ int main() {
     std::cout << "buscar\n";
     confere(buscar_inscrito(clube, "Carla") == 2, "a Carla está na posição 2");
     confere(buscar_inscrito(clube, "Ana") == 0, "a primeira da lista");
-    confere(buscar_inscrito(clube, "Fábio") == 6, "o último da lista");
+    confere(buscar_inscrito(clube, "Fernanda") == 6, "o último da lista");
     confere(buscar_inscrito(clube, "Aaron") == -1, "um nome que viria antes de todos");
     confere(buscar_inscrito(clube, "Zeca") == -1, "um nome que viria depois de todos");
     confere(buscar_inscrito(clube, "Caio") == -1 && buscar_inscrito(clube, "Dan") == -1, "nomes que cairiam no meio da lista");
@@ -58,7 +58,7 @@ int main() {
 
     std::cout << "inscrever\n";
     {
-        Nomes nomes = {"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fábio"};
+        Nomes nomes = {"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fernanda"};
         confere(inscrever(nomes, "Carla") && nomes == clube, "a Carla entra entre o Bruno e a Dani");
         confere(inscrever(nomes, "Aaron") && nomes.size() == 8 && nomes[0] == "Aaron", "quem vem antes de todos entra no começo");
         confere(inscrever(nomes, "Zeca") && nomes.size() == 9 && nomes[8] == "Zeca", "quem vem depois de todos entra no fim");
@@ -87,8 +87,8 @@ int main() {
     std::cout << "a mesa\n";
     confere(mesa_de(clube, "Ana") == 1 && mesa_de(clube, "Bruno") == 1, "a Ana e o Bruno, na mesa 1");
     confere(mesa_de(clube, "Carla") == 2 && mesa_de(clube, "Dani") == 2, "a Carla e a Dani, na mesa 2");
-    confere(mesa_de(clube, "Fábio") == FOLGA, "com sete inscritos, o Fábio folga");
-    confere(mesa_de({"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fábio"}, "Fábio") == 3, "com seis, o Fábio joga na mesa 3");
+    confere(mesa_de(clube, "Fernanda") == FOLGA, "com sete inscritos, a Fernanda folga");
+    confere(mesa_de({"Ana", "Bruno", "Dani", "Davi", "Elisa", "Fernanda"}, "Fernanda") == 3, "com seis, a Fernanda joga na mesa 3");
     confere(mesa_de(clube, "Zeca") == NAO_INSCRITO, "quem não está na lista não tem mesa");
     confere(mesa_de({"Ana"}, "Ana") == FOLGA && mesa_de({}, "Ana") == NAO_INSCRITO, "uma pessoa só folga; na lista vazia, ninguém tem mesa");
     return resumo();

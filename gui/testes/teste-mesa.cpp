@@ -61,7 +61,8 @@ void testar_escolha() {
 }
 
 void testar_lance() {
-    vector<Lance> tres = {lance(22, {}, 17, {}), lance(22, {}, 18, {}), lance(23, {}, 18, {})};
+    vector<Lance> tres = {lance(22, {}, 17, {}), lance(22, {}, 18, {}),
+                          lance(23, {}, 18, {})};
     Mesa mesa = mesa_com(tres);
     clicar(mesa, 22);
     clicar(mesa, 18);

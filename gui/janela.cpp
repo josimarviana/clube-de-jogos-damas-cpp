@@ -260,6 +260,10 @@ int main() {
     SetTraceLogLevel(LOG_ERROR);
     SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(LARGURA, ALTURA, "Damas do Clube de Jogos");
+    if (!IsWindowReady()) {
+        cout << "não consegui abrir a janela: é preciso ambiente gráfico, com OpenGL 3.3\n";
+        return 1;
+    }
     SetTargetFPS(60);
     Letras letras = carregar_letras();
 

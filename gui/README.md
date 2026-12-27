@@ -38,5 +38,5 @@ A tela abre assim mesmo e diz o que falta, com o capítulo de cada parte. "Nada"
 | `janela.cpp` | desenha com o raylib e avisa onde foi o clique; nenhuma regra |
 | `mesa.h`, `mesa.cpp` | o que um clique quer dizer; não conhece o raylib |
 | `revisao.h`, `revisao.cpp` | as perguntas que descobrem o que falta no motor |
-| `testes/` | 41 testes da mesa, com um motor de mentira; não abrem janela: `bash gui/testar.sh` |
+| `testes/` | 42 testes da mesa, com um motor de mentira; não abrem janela: `bash gui/testar.sh` |
 | `fonte/` | a letra Inter, só com os caracteres do português |

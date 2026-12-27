@@ -53,4 +53,4 @@ jobs:
         run: |
           /c/msys64/usr/bin/pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-gcc > /dev/null
           rm -r gui/raylib gui/build
-          MSYSTEM=UCRT64 CHERE_INVOKING=1 SO_COMPILAR=1 /c/msys64/usr/bin/bash -lc 'which g++ && bash gui/jogar.sh'
+          MSYSTEM=UCRT64 CHERE_INVOKING=1 SO_COMPILAR=1 /c/msys64/usr/bin/bash -lc "cd '$PWD' && which g++ && bash gui/jogar.sh"

@@ -61,10 +61,12 @@ void testar_escolha() {
 }
 
 void testar_lance() {
-    Mesa mesa = mesa_com({lance(22, {}, 17, {}), lance(22, {}, 18, {}), lance(23, {}, 18, {})});
+    vector<Lance> tres = {lance(22, {}, 17, {}), lance(22, {}, 18, {}), lance(23, {}, 18, {})};
+    Mesa mesa = mesa_com(tres);
     clicar(mesa, 22);
     clicar(mesa, 18);
-    confere(lances_jogados(mesa) == 1 && mesa.partida.historico[0].origem == 22, "o segundo clique joga");
+    confere(lances_jogados(mesa) == 1, "o segundo clique joga");
+    confere(mesa.partida.historico[0].origem == 22, "e joga a peça escolhida");
     confere(mesa.caminho.empty(), "depois do lance, nada fica escolhido");
 
     mesa = mesa_com({lance(22, {}, 17, {}), lance(23, {}, 18, {})});

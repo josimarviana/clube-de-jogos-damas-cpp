@@ -254,6 +254,7 @@ int main() {
     for (const Falta& falta : faltas) {
         cout << "  cap. " << falta.capitulo << ": " << falta.funcao << "\n";
     }
+    cout.flush();                              // a lista sai agora, e não quando a janela fechar
     semear(random_device{}());
 
     SetTraceLogLevel(LOG_ERROR);

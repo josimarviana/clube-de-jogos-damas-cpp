@@ -144,7 +144,7 @@ void passar_o_tempo(Mesa& mesa, double agora) {
     if (!vez_do_computador(mesa)) {
         mesa.hora_de_jogar = -1;
     } else if (mesa.hora_de_jogar < 0) {
-        mesa.hora_de_jogar = agora + PAUSA;    // a vez acabou de chegar: marca a hora e sai
+        mesa.hora_de_jogar = agora + PAUSA;    // a vez chegou: marca a hora
     } else if (agora >= mesa.hora_de_jogar) {
         mesa.hora_de_jogar = -1;
         Lance lance = lance_do_computador(mesa.partida, mesa.nivel_das_pretas);

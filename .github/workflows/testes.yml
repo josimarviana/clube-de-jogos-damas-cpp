@@ -51,6 +51,6 @@ jobs:
       - name: Compila também no terminal UCRT64 do MSYS2, o da aula 0 (Windows)
         if: runner.os == 'Windows'
         run: |
-          /c/msys64/usr/bin/pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-gcc unzip > /dev/null
+          /c/msys64/usr/bin/pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-gcc > /dev/null
           rm -r gui/raylib gui/build
           MSYSTEM=UCRT64 CHERE_INVOKING=1 SO_COMPILAR=1 /c/msys64/usr/bin/bash -lc 'which g++ && bash gui/jogar.sh'

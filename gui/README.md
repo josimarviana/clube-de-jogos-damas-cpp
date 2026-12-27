@@ -14,7 +14,7 @@ Na primeira vez, o comando baixa o raylib 6.2 (de 2 a 4 MB) para `gui/raylib/`, 
 
 | Sistema | O que precisa |
 |---|---|
-| Windows | o `g++` da aula 0 (MSYS2 ou w64devkit) e o Git Bash, ou o terminal UCRT64 do MSYS2 com `pacman -S unzip` |
+| Windows | o `g++` da aula 0 (MSYS2 ou w64devkit) e o Git Bash, ou o terminal UCRT64 do MSYS2 |
 | Linux | o `g++` e uma sessão com ambiente gráfico |
 | Mac | as ferramentas de linha de comando (`xcode-select --install`) |
 

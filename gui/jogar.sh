@@ -31,8 +31,8 @@ if [ ! -e gui/raylib/lib/libraylib.a ]; then
     echo "o arquivo baixado não é o esperado; apague gui/build/$pacote e tente de novo"; exit 1
   fi
   case "$pacote" in
-    *.zip) unzip -q -o "gui/build/$pacote" -d gui/build
-           cp -R "gui/build/raylib-${VERSAO}_${pacote%.zip}/." gui/raylib/ ;;
+    *.zip) # o tar que vem no Windows abre zip; o do Git Bash, não
+           "$SYSTEMROOT/System32/tar.exe" -xf "gui/build/$pacote" -C gui/raylib --strip-components=1 ;;
     *)     tar xzf "gui/build/$pacote" -C gui/raylib --strip-components=1 ;;
   esac
 fi

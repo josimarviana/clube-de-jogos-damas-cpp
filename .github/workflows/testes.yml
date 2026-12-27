@@ -23,3 +23,5 @@ jobs:
         run: make cadeias
       - name: O Makefile monta o damas 1.0 e os outros programas do cap. 31
         run: make damas escolha duelo
+      - name: O Makefile monta os programas do cap. 32
+        run: make xadrez provas && ./xadrez && ./provas

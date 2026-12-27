@@ -110,5 +110,15 @@ damas: cap31-damas.o conferir.o comandos.o partidas.o posicoes.o motor.o avaliar
 cap31-damas.o: student-engine/programas/cap31-damas.cpp contracts/avaliar.h contracts/motor.h contracts/comandos.h contracts/conferir.h contracts/partidas.h contracts/posicoes.h
 	g++ $(OPCOES) -c student-engine/programas/cap31-damas.cpp
 
+# Cap. 32: a partida ainda faz sentido? E o tabuleiro de xadrez dentro do motor de damas.
+integridade.o: student-engine/integridade.cpp contracts/integridade.h contracts/motor.h
+	g++ $(OPCOES) -c student-engine/integridade.cpp
+
+xadrez: student-engine/programas/cap32-xadrez.cpp integridade.o comandos.o partidas.o posicoes.o motor.o avaliar.o
+	g++ $(OPCOES) student-engine/programas/cap32-xadrez.cpp integridade.o comandos.o partidas.o posicoes.o motor.o avaliar.o -o xadrez
+
+provas: student-engine/programas/cap32-provas.cpp integridade.o comandos.o partidas.o posicoes.o motor.o avaliar.o
+	g++ $(OPCOES) student-engine/programas/cap32-provas.cpp integridade.o comandos.o partidas.o posicoes.o motor.o avaliar.o -o provas
+
 limpar:
-	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural chave cadeias testes31 escolha duelo damas
+	rm -f *.o treino treino23 macaco testes24 problemas mesa porta mural chave cadeias testes31 escolha duelo damas xadrez provas

@@ -11,10 +11,10 @@ case "$(uname -s)-$(uname -m)" in
     ligar="-framework Cocoa -framework IOKit -framework CoreVideo -framework OpenGL -framework QuartzCore" ;;
   Linux-x86_64)
     pacote=linux_amd64.tar.gz; soma=586bbc32f3596d439382b1c5dbc6c1c573eb7e1d00fe92be7d4deb116883720d
-    ligar="-lm -lpthread -ldl -lrt" ;;
+    ligar="-l:libX11.so.6 -lm -lpthread -ldl -lrt" ;;
   Linux-aarch64)
     pacote=linux_arm64.tar.gz; soma=281f3456c9e11c090442f5c1ca923c2c272c8fe53e6693fcd22f07c52f76da5a
-    ligar="-lm -lpthread -ldl -lrt" ;;
+    ligar="-l:libX11.so.6 -lm -lpthread -ldl -lrt" ;;
   MINGW*-x86_64|MSYS*-x86_64)
     pacote=win64_mingw-w64.zip; soma=48ba378d100fe7e13fc2c35d708764b855b815596f3b0a31746e37259283961f
     ligar="-lopengl32 -lgdi32 -lwinmm" ;;

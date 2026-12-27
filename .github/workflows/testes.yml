@@ -25,3 +25,11 @@ jobs:
         run: make damas escolha duelo
       - name: O Makefile monta os programas do cap. 32
         run: make xadrez provas && ./xadrez && ./provas
+      - name: Os testes da mesa, sem abrir janela
+        run: bash gui/testar.sh
+      - name: A tela compila com o motor vazio, abre e continua aberta
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          SO_COMPILAR=1 bash gui/jogar.sh
+          codigo=0; timeout 8 xvfb-run -a gui/build/damas-na-tela || codigo=$?
+          test $codigo -eq 124

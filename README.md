@@ -12,7 +12,8 @@ Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cad
 | `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, os programas dos caps. 3 a 14 e o `cap17-damas.cpp`, que joga uma partida com o seu motor |
 | `tests/` | os testes de cada capítulo, em `tests/capNN/` |
 | `examples/` | posições para carregar e partidas gravadas para repetir |
-| `gui/`, `ai/` | a interface e a IA do autor, que chegam depois do último capítulo |
+| `gui/` | o tabuleiro na tela, que liga no seu motor: `bash gui/jogar.sh` |
+| `ai/` | a IA do autor, que chega depois |
 
 ## Como conferir um capítulo
 
@@ -196,6 +197,18 @@ make xadrez provas
 ```
 
 As suas provas entram no fim do `cap32-provas.cpp`.
+
+## O tabuleiro na tela
+
+Com o motor pronto, ou pela metade, jogue com o mouse:
+
+```bash
+bash gui/jogar.sh                              # na primeira vez, baixa o raylib para gui/raylib/
+```
+
+A tela diz o que ainda falta no seu motor. Os detalhes estão em [`gui/README.md`](gui/README.md).
+
+## Todos os testes
 
 Os testes de todos os capítulos do motor, de uma vez:
 

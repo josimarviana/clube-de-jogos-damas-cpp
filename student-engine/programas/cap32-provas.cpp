@@ -21,6 +21,10 @@ int main() {
     de_texto("22-18", abertura);
 
     Partida certa = nova_partida();
+    if (certa.tabuleiro.size() != 8) {
+        cout << "A nova_partida ainda não monta o tabuleiro: escreva o motor primeiro.\n";
+        return 0;
+    }
     jogar(certa, abertura);
     mostrar("0. a partida como deve ser", certa);
 

@@ -8,7 +8,7 @@ Você não recebe o jogo pronto. Recebe as regras, o contrato e os testes de cad
 
 | Pasta | O que é |
 |---|---|
-| `contracts/` | o contrato: `motor.h` (o jogo), `comandos.h` (os comandos digitados, cap. 22), `conferir.h` (por que um lance foi recusado, cap. 23) e `torneio.h` (o torneio do clube). Não mude estes arquivos. |
+| `contracts/` | o contrato: `motor.h` (o jogo), `comandos.h` (os comandos digitados, cap. 22), `conferir.h` (por que um lance foi recusado, cap. 23), `posicoes.h` e `partidas.h` (os arquivos, caps. 25 e 26), `torneio.h` (o torneio do clube) e `avaliar.h` (quanto vale um lance, cap. 31). Não mude estes arquivos. |
 | `student-engine/` | o seu motor: funções vazias com o capítulo em que cada uma é escrita, os programas dos caps. 3 a 14 e o `cap17-damas.cpp`, que joga uma partida com o seu motor |
 | `tests/` | os testes de cada capítulo, em `tests/capNN/` |
 | `examples/` | posições para carregar e partidas gravadas para repetir |
@@ -172,6 +172,44 @@ make cadeias                                   # o que a regra deixa jogar numa 
 ```
 
 E o caderno de casos do cap. 19 tem de dizer `faltam 0 de 10`.
+
+No cap. 31, escreva as duas funções do `student-engine/avaliar.cpp` e o nível 1 da `lance_do_computador`. O `contracts/avaliar.h` diz o que cada uma promete:
+
+```bash
+make testes31                                  # os seus testes, escritos antes do código
+bash tests/confere.sh 31
+make escolha duelo damas
+./escolha                                      # o pior caso de cada lance da mesa do Davi
+./duelo                                        # quem escolhe contra quem sorteia, 1.000 partidas
+./damas                                        # o damas 1.0
+```
+
+Se você já dividiu o `motor.cpp`, ponha o `avaliar.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `pior_caso`. O `./damas` guarda cada partida em `nome.partida`, como o `./mesa`.
+
+Os testes de todos os capítulos do motor, de uma vez:
+
+```bash
+bash tests/confere-tudo.sh 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+```
+
+No cap. 31, escreva as duas funções do `student-engine/avaliar.cpp` e o nível 1 da `lance_do_computador`. O `contracts/avaliar.h` diz o que cada uma promete:
+
+```bash
+make testes31                                  # os seus testes, escritos antes do código
+bash tests/confere.sh 31
+make escolha duelo damas
+./escolha                                      # o pior caso de cada lance da mesa do Davi
+./duelo                                        # quem escolhe contra quem sorteia, 1.000 partidas
+./damas                                        # o damas 1.0
+```
+
+Se você já dividiu o `motor.cpp`, ponha o `avaliar.o` nas regras de todos os programas do seu `Makefile`, porque agora o motor chama a `pior_caso`. O `./damas` guarda cada partida em `nome.partida`, como o `./mesa`.
+
+Os testes de todos os capítulos do motor, de uma vez:
+
+```bash
+bash tests/confere-tudo.sh 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+```
 
 Cada teste diz `ok` ou `FALHOU` e o que devia acontecer. Os caps. 1 e 2 são de papel.
 

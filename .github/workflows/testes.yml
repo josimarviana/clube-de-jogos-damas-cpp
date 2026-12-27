@@ -21,3 +21,5 @@ jobs:
         run: make porta && printf 'Carla\nfim\n' | ./porta
       - name: O Makefile monta as cadeias do cap. 30
         run: make cadeias
+      - name: O Makefile monta o damas 1.0 e os outros programas do cap. 31
+        run: make damas escolha duelo

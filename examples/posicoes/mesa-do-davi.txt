@@ -1,0 +1,10 @@
+# a mesa do Davi, no cap. 31: o computador, de pretas, vai jogar o sexto lance
+vez pretas
+.p.p.p.p
+p...p.p.
+.p.p.p.p
+..p.....
+.....b.b
+b.b.b...
+.b.b.b..
+b.b.b.b.

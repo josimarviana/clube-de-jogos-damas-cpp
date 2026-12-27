@@ -74,7 +74,8 @@ bool carregar_posicao(const std::string& arquivo, Partida& p);  // false se não
 bool salvar_partida(const Partida& p, const std::string& arquivo);
 
 // ---------- Jogador ----------
-// nivel 0: sorteia um lance legal (cap. 20); nivel 1: guloso, captura o máximo e sorteia no empate (cap. 31).
+// nivel 0: sorteia um lance legal (cap. 20). nivel 1: fica com os lances de maior pior_caso
+// (contracts/avaliar.h) e sorteia entre eles (cap. 31).
 // Nunca muda a partida. Se não houver lance legal, devolve um Lance com origem 0.
 void semear(unsigned semente);                         // semente fixa nos testes
 Lance lance_do_computador(const Partida& p, int nivel);

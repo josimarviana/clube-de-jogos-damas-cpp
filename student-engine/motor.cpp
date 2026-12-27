@@ -283,7 +283,7 @@ void semear(unsigned semente) {
 
 Lance lance_do_computador(const Partida& p, int nivel) {
     // cap. 20: escreva aqui o nível 0: sorteie com o gerador e %, nunca com uniform_int_distribution.
-    // Cap. 31: o nível 1.
+    // Cap. 31: o nível 1. Antes do sorteio, deixe na lista só os lances de maior pior_caso (avaliar.h).
     (void)p; (void)nivel;
     return Lance();
 }

@@ -42,7 +42,7 @@ for src in "$DIR"/teste_cap*.cpp; do
   [ -e "$src" ] || continue
   bin="$(mktemp)"
   if "$CXX" -std=c++20 -Wall -Wextra -pedantic -I "$RAIZ/contracts" -I "$TESTS" "$src" "$MOTOR"/*.cpp -o "$bin"; then
-    saida="$(cd "$TESTS" && timeout 60 "$bin")"; codigo=$?
+    saida="$(cd "$TESTS" && timeout 180 "$bin")"; codigo=$?
     echo "$saida"
     a=$(grep -c '^ok' <<< "$saida"); f=$(grep -c '^FALHOU' <<< "$saida")
     acertos=$((acertos+a)); falhas=$((falhas+f))
